@@ -12,6 +12,7 @@ class HiddenStore(context: Context) {
 
     fun hideListing(id: String) = save(state.value + "listing:$id")
     fun hideSource(id: String) = save(state.value + "source:$id")
+    fun restore(keys: List<String>) = save(state.value + keys)
     fun clear() = save(emptySet())
 
     private fun save(value: Set<String>) {

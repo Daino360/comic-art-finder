@@ -57,6 +57,7 @@ fun DetailScreen(id: String, onOpen: (String) -> Unit, onBack: () -> Unit) {
         ) {
             Text(listing.title, style = MaterialTheme.typography.titleLarge)
             Gallery(listing.images)
+            FavouriteSection(listing.id)
             Fields(listing)
 
             Text(stringResource(R.string.trust_title), style = MaterialTheme.typography.titleMedium)

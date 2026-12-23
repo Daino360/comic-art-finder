@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import io.github.daino360.comicart.data.AppDatabase
+import io.github.daino360.comicart.data.FavouritesStore
 import io.github.daino360.comicart.data.HiddenStore
 import io.github.daino360.comicart.data.ListingRepository
 import io.github.daino360.comicart.data.SavedSearchRepository
@@ -28,6 +29,7 @@ class AppContainer(context: Context) {
         .addMigrations(AppDatabase.MIGRATION_1_2)
         .build()
     val hidden = HiddenStore(context)
+    val favourites = FavouritesStore(context, hidden)
     val listings = ListingRepository(database.listingDao(), dataset, hidden)
     val savedSearches = SavedSearchRepository(database.savedSearchDao())
     val searchEngine: SearchEngine by lazy { SearchEngine(AliasDictionary.bundled()) }
