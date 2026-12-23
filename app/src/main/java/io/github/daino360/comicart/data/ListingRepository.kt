@@ -4,11 +4,14 @@ import io.github.daino360.comicart.dataset.Dataset
 import io.github.daino360.comicart.model.Listing
 import io.github.daino360.comicart.model.search.SavedSearch
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
-class ListingRepository(private val dao: ListingDao, private val dataset: Dataset) {
+class ListingRepository(private val dao: ListingDao, private val dataset: Dataset, private val hidden: HiddenStore) {
 
-    fun observeListings(): Flow<List<Listing>> = dao.observeAll().map { rows -> rows.map { it.toListing() } }
+    fun observeListings(): Flow<List<Listing>> = dao.observeAll().combine(hidden.keys) { rows, keys ->
+        rows.map { it.toListing() }.filter { "listing:${it.id}" !in keys && "source:${it.source.id}" !in keys }
+    }
 
     /** Loads the flavour's built-in data (sample data in the sample build; nothing in the live build). */
     suspend fun refreshBuiltIn() {

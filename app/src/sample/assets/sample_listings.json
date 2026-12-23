@@ -54,6 +54,16 @@
     },
     "url": "https://example.com/sample/1"
    }
+  ],
+  "images": [
+   {
+    "url": "asset:sample_page1.png",
+    "credit": "Sample image (not real)"
+   },
+   {
+    "url": "asset:sample_page2.png",
+    "credit": "Sample image (not real)"
+   }
   ]
  },
  {

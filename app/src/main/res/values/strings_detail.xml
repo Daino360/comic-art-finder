@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unhide_all">Unhide all</string>
+    <string name="detail_title">Details</string>
+    <string name="back">Back</string>
+    <string name="no_images">No images</string>
+    <string name="image_unavailable">Image not available</string>
+    <string name="trust_title">Source and trust</string>
+    <string name="no_checks">No safety checks recorded for this listing.</string>
+    <string name="buyer_note">Check the seller and ask for proof of origin before paying. This app cannot guarantee authenticity.</string>
+    <string name="last_checked">Last checked %1$s</string>
+    <string name="view_on_site">View on seller’s site</string>
+    <string name="hide_listing">Hide this listing</string>
+    <string name="hide_source">Hide everything from %1$s</string>
+    <string name="similar_title">Similar pieces</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="f_artists">Artists</string>
+    <string name="f_characters">Characters</string>
+    <string name="f_comic">Comic</string>
+    <string name="f_series">Series</string>
+    <string name="f_issue">Issue</string>
+    <string name="f_page">Page</string>
+    <string name="f_publisher">Publisher</string>
+    <string name="f_country">Country</string>
+    <string name="f_language">Language</string>
+    <string name="f_publication_year">Publication year</string>
+    <string name="f_artwork_year">Artwork year</string>
+    <string name="f_type">Type</string>
+    <string name="f_colour">Colour</string>
+    <string name="f_technique">Technique</string>
+    <string name="f_dimensions">Dimensions</string>
+    <string name="f_signed">Signed</string>
+    <string name="f_certificate">Certificate</string>
+    <string name="f_price">Price</string>
+    <string name="f_sale">Sale format</string>
+    <string name="f_auction_end">Auction ends</string>
+    <string name="f_source">Source</string>
+</resources>
