@@ -55,7 +55,7 @@ jobs:
 
       - name: Make gradlew executable
         run: chmod +x gradlew
-        
+
       - name: Unit tests
         run: ./gradlew --no-daemon --stacktrace :core:model:test :app:testSampleDebugUnitTest :app:testLiveDebugUnitTest
 
@@ -128,8 +128,13 @@ jobs:
           NOTES="docs/releases/${TAG}.md"
           PRE=""
           [[ "$TAG" == *-* ]] && PRE="--prerelease"
-          if [ -f "$NOTES" ]; then
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Release was created on the website: just attach the APKs (and notes, if any).
+            gh release upload "$TAG" dist/*.apk --clobber
+            [ -f "$NOTES" ] && gh release edit "$TAG" --notes-file "$NOTES"
+          elif [ -f "$NOTES" ]; then
             gh release create "$TAG" dist/*.apk --title "$TAG" --notes-file "$NOTES" $PRE
           else
             gh release create "$TAG" dist/*.apk --title "$TAG" --generate-notes $PRE
           fi
+          echo "APKs attached to release $TAG"
