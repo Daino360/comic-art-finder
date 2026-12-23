@@ -1,0 +1,468 @@
+[
+ {
+  "id": "sample:1",
+  "title": "SAMPLE – Moebius – Blueberry interior page",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/1",
+  "firstSeenEpochMs": 1796979600000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Moebius",
+    "role": "PENCILLER"
+   },
+   {
+    "name": "Moebius",
+    "role": "INKER"
+   }
+  ],
+  "characters": [
+   "Blueberry"
+  ],
+  "comicTitle": "Blueberry",
+  "series": "Blueberry",
+  "publisher": "Dargaud",
+  "country": "FR",
+  "language": "fr",
+  "publicationYear": 1978,
+  "artworkType": "INTERIOR_PAGE",
+  "colour": "BLACK_AND_WHITE",
+  "technique": "Indian ink on paper",
+  "dimensions": {
+   "width": 36.0,
+   "height": 50.0,
+   "unit": "CM"
+  },
+  "signed": "YES",
+  "certificate": "UNKNOWN",
+  "price": {
+   "amountMinor": 1500000,
+   "currency": "EUR"
+  },
+  "saleFormat": "FIXED_PRICE",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/1"
+   }
+  ]
+ },
+ {
+  "id": "sample:2",
+  "title": "SAMPLE – Jean Giraud – sketch of a desert rider",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/2",
+  "firstSeenEpochMs": 1797066000000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Jean Giraud",
+    "role": "UNKNOWN"
+   }
+  ],
+  "artworkType": "SKETCH",
+  "colour": "BLACK_AND_WHITE",
+  "signed": "YES",
+  "price": {
+   "amountMinor": 180000,
+   "currency": "EUR"
+  },
+  "saleFormat": "AUCTION",
+  "auctionEndEpochMs": 1799431200000,
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/2"
+   }
+  ]
+ },
+ {
+  "id": "sample:3",
+  "title": "SAMPLE – Topolino – Italian story page",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/3",
+  "firstSeenEpochMs": 1797152400000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Giorgio Cavazzano",
+    "role": "PENCILLER"
+   }
+  ],
+  "characters": [
+   "Topolino"
+  ],
+  "comicTitle": "Topolino",
+  "publisher": "Panini",
+  "country": "IT",
+  "language": "it",
+  "publicationYear": 1995,
+  "artworkType": "INTERIOR_PAGE",
+  "colour": "BLACK_AND_WHITE",
+  "price": {
+   "amountMinor": 220000,
+   "currency": "EUR"
+  },
+  "saleFormat": "FIXED_PRICE",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/3"
+   }
+  ]
+ },
+ {
+  "id": "sample:4",
+  "title": "SAMPLE – Mickey Mouse – Sunday strip",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/4",
+  "firstSeenEpochMs": 1797238800000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "characters": [
+   "Mickey Mouse"
+  ],
+  "artworkType": "STRIP",
+  "colour": "BLACK_AND_WHITE",
+  "price": {
+   "amountMinor": 950000,
+   "currency": "USD"
+  },
+  "saleFormat": "AUCTION",
+  "auctionEndEpochMs": 1798488000000,
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/4"
+   }
+  ]
+ },
+ {
+  "id": "sample:5",
+  "title": "SAMPLE – Spider-Man cover, artist not stated",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/5",
+  "firstSeenEpochMs": 1797325200000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "characters": [
+   "Spider-Man"
+  ],
+  "comicTitle": "The Amazing Spider-Man",
+  "publisher": "Marvel",
+  "country": "US",
+  "language": "en",
+  "artworkType": "COVER",
+  "colour": "UNKNOWN",
+  "price": {
+   "amountMinor": 4500000,
+   "currency": "USD"
+  },
+  "saleFormat": "AUCTION",
+  "auctionEndEpochMs": 1800050400000,
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/5"
+   }
+  ]
+ },
+ {
+  "id": "sample:6",
+  "title": "SAMPLE – Commission – Batman, colour",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/6",
+  "firstSeenEpochMs": 1797411600000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Sample Artist",
+    "role": "UNKNOWN"
+   }
+  ],
+  "characters": [
+   "Batman"
+  ],
+  "artworkType": "COMMISSION",
+  "colour": "COLOUR",
+  "technique": "Marker",
+  "signed": "YES",
+  "price": {
+   "amountMinor": 35000,
+   "currency": "USD"
+  },
+  "saleFormat": "FIXED_PRICE",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/6"
+   }
+  ]
+ },
+ {
+  "id": "sample:7",
+  "title": "SAMPLE – Manga page, price on request",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/7",
+  "firstSeenEpochMs": 1797498000000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "characters": [],
+  "language": "ja",
+  "country": "JP",
+  "artworkType": "INTERIOR_PAGE",
+  "colour": "BLACK_AND_WHITE",
+  "saleFormat": "PRICE_ON_REQUEST",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/7"
+   }
+  ]
+ },
+ {
+  "id": "sample:8",
+  "title": "SAMPLE – Storyboard, sold",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/8",
+  "firstSeenEpochMs": 1797584400000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artworkType": "STORYBOARD",
+  "colour": "MIXED",
+  "price": {
+   "amountMinor": 12000000,
+   "currency": "JPY"
+  },
+  "saleFormat": "SOLD",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/8"
+   }
+  ]
+ },
+ {
+  "id": "sample:9",
+  "title": "SAMPLE – Mortadelo y Filemón – double page",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/9",
+  "firstSeenEpochMs": 1797670800000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Francisco Ibáñez",
+    "role": "PENCILLER"
+   }
+  ],
+  "characters": [
+   "Mortadelo",
+   "Filemón"
+  ],
+  "country": "ES",
+  "language": "es",
+  "artworkType": "DOUBLE_PAGE",
+  "colour": "BLACK_AND_WHITE",
+  "price": {
+   "amountMinor": 800000,
+   "currency": "EUR"
+  },
+  "saleFormat": "FIXED_PRICE",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/9"
+   }
+  ]
+ },
+ {
+  "id": "sample:10",
+  "title": "SAMPLE – Illustration with unknown details",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/10",
+  "firstSeenEpochMs": 1797757200000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/10"
+   }
+  ]
+ },
+ {
+  "id": "sample:11",
+  "title": "SAMPLE – Dylan Dog – cover",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/11",
+  "firstSeenEpochMs": 1797843600000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Angelo Stano",
+    "role": "COVER_ARTIST"
+   }
+  ],
+  "characters": [
+   "Dylan Dog"
+  ],
+  "comicTitle": "Dylan Dog",
+  "publisher": "Sergio Bonelli Editore",
+  "country": "IT",
+  "language": "it",
+  "artworkType": "COVER",
+  "colour": "COLOUR",
+  "certificate": "YES",
+  "price": {
+   "amountMinor": 600000,
+   "currency": "GBP"
+  },
+  "saleFormat": "AUCTION",
+  "auctionEndEpochMs": 1798988400000,
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/11"
+   }
+  ]
+ },
+ {
+  "id": "sample:12",
+  "title": "SAMPLE – Splash page, inks",
+  "source": {
+   "id": "sample",
+   "name": "Sample data (not real)",
+   "tier": "SAMPLE"
+  },
+  "url": "https://example.com/sample/12",
+  "firstSeenEpochMs": 1797930000000,
+  "lastCheckedEpochMs": 1797940800000,
+  "isSample": true,
+  "artists": [
+   {
+    "name": "Sample Inker",
+    "role": "INKER"
+   },
+   {
+    "name": "Sample Penciller",
+    "role": "PENCILLER"
+   }
+  ],
+  "artworkType": "SPLASH",
+  "colour": "BLACK_AND_WHITE",
+  "dimensions": {
+   "width": 11.0,
+   "height": 17.0,
+   "unit": "INCH"
+  },
+  "price": {
+   "amountMinor": 275000,
+   "currency": "CHF"
+  },
+  "saleFormat": "FIXED_PRICE",
+  "links": [
+   {
+    "source": {
+     "id": "sample",
+     "name": "Sample data (not real)",
+     "tier": "SAMPLE"
+    },
+    "url": "https://example.com/sample/12"
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name is defined per flavour in app/build.gradle.kts -->
+    <string name="listings_title">Original comic art</string>
+    <string name="empty_live">No live sources are connected yet. Listings will appear here once the backend is running.</string>
+    <string name="unknown">unknown</string>
+    <string name="price_not_stated">Price not stated</string>
+    <string name="source_label">Source: %1$s</string>
+    <string name="by_artists">by %1$s</string>
+    <string name="ends_at">Auction ends %1$s</string>
+
+    <string name="sale_fixed_price">Fixed price</string>
+    <string name="sale_auction">Auction</string>
+    <string name="sale_price_on_request">Price on request</string>
+    <string name="sale_sold">Sold</string>
+
+    <string name="type_interior_page">Interior page</string>
+    <string name="type_cover">Cover</string>
+    <string name="type_splash">Splash page</string>
+    <string name="type_double_page">Double page</string>
+    <string name="type_strip">Strip</string>
+    <string name="type_sketch">Sketch</string>
+    <string name="type_commission">Commission</string>
+    <string name="type_illustration">Illustration</string>
+    <string name="type_storyboard">Storyboard</string>
+
+    <plurals name="listing_count">
+        <item quantity="one">%d listing</item>
+        <item quantity="other">%d listings</item>
+    </plurals>
+</resources>
