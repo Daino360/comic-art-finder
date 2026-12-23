@@ -63,7 +63,7 @@ import io.github.daino360.comicart.ui.format.Labels
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit) {
+fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit, onSettings: () -> Unit) {
     val context = LocalContext.current
     val container = context.container
     val vm: SearchViewModel = viewModel(
@@ -76,7 +76,6 @@ fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
     val dataset = container.dataset
-    val hiddenKeys by container.hidden.keys.collectAsStateWithLifecycle()
 
     var showSuggestions by remember { mutableStateOf(false) }
     var showFilters by remember { mutableStateOf(false) }
@@ -87,9 +86,7 @@ fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit) {
         title = { Text(stringResource(R.string.listings_title)) },
         actions = {
             TextButton(onClick = onFavourites) { Text(stringResource(R.string.favourites)) }
-            if (hiddenKeys.isNotEmpty()) {
-                TextButton(onClick = { container.hidden.clear() }) { Text(stringResource(R.string.unhide_all)) }
-            }
+            TextButton(onClick = onSettings) { Text(stringResource(R.string.settings)) }
         },
     ) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {

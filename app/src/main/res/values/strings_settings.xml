@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Settings</string>
+    <string name="following">Following</string>
+    <string name="follow_hint">Artist, character or comic</string>
+    <string name="follow">Follow</string>
+    <string name="remove">Remove</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_later">Your choices are saved. Notifications are not sent yet.</string>
+    <string name="notify_new">New listings</string>
+    <string name="notify_auction">Auctions ending soon</string>
+    <string name="hidden_items">Hidden items</string>
+    <string name="nothing_hidden">Nothing is hidden.</string>
+    <string name="hidden_source">Source: %1$s</string>
+    <string name="unhide">Unhide</string>
+</resources>

@@ -24,4 +24,7 @@ class SavedSearchRepository(private val dao: SavedSearchDao) {
     fun observe(): Flow<List<SavedSearch>> = dao.observeAll().map { rows -> rows.map { it.toSavedSearch() } }
     suspend fun save(s: SavedSearch) = dao.upsert(SavedSearchEntity.from(s, System.currentTimeMillis()))
     suspend fun delete(id: String) = dao.delete(id)
+
+    /** Includes hidden listings, so settings can show their titles. */
+    fun observeIncludingHidden() = dao.observeAll().map { rows -> rows.map { it.toListing() } }
 }

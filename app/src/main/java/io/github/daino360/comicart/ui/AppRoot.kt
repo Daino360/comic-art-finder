@@ -13,12 +13,16 @@ import io.github.daino360.comicart.ui.search.SearchScreen
 fun AppRoot() {
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var favourites by rememberSaveable { mutableStateOf(false) }
+    var settings by rememberSaveable { mutableStateOf(false) }
     val id = openId
-    if (id == null && favourites) {
+    if (id == null && settings) {
+        BackHandler { settings = false }
+        SettingsScreen(onBack = { settings = false })
+    } else if (id == null && favourites) {
         BackHandler { favourites = false }
         FavouritesScreen(onOpen = { openId = it }, onBack = { favourites = false })
     } else if (id == null) {
-        SearchScreen(onOpen = { openId = it }, onFavourites = { favourites = true })
+        SearchScreen(onOpen = { openId = it }, onFavourites = { favourites = true }, onSettings = { settings = true })
     } else {
         BackHandler { openId = null }
         DetailScreen(id, onOpen = { openId = it }, onBack = { openId = null })
