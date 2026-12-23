@@ -6,14 +6,21 @@ An Android app that brings listings of **original** comic art (never prints or r
 - How it is built: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Where the work stands: [PROGRESS.md](PROGRESS.md)
 
-> Status: under construction. Milestone 1 (data model + sample data). Only invented SAMPLE data so far.
+> Version 1.0. eBay is a link button only, with no integration. No source currently supplies listings, so the normal app is empty apart from search, settings and links to sellers’ sites. The SAMPLE app shows every feature with invented data.
+
+## Features
+
+- Search with filters, sorting, saved searches and buttons to sellers’ websites (under the results).
+- Detail page with images, zoom, all stated fields, similar pieces and hiding.
+- Favourites with notes, and backup of favourites, notes and hidden items.
+- Following, and notifications for matches and auctions ending within 24 hours (checked about every 6 hours).
 
 ## Install the app on your phone
 
 1. On the phone, open **github.com/Daino360/comic-art-finder/releases**.
 2. Under the newest release, tap **Assets** and download:
    - `comic-art-finder-<version>-SAMPLE.apk` — test build with invented sample listings (red banner), or
-   - `comic-art-finder-<version>.apk` — the real app (empty until live sources are connected).
+   - `comic-art-finder-<version>.apk` — the real app (no listings until a source supplies them).
    Both can be installed side by side.
 3. Open the downloaded file. The first time, Android asks you to allow installs from your browser: tap **Settings → Allow from this source**, go back, tap **Install**.
 4. If Play Protect warns about an unknown app, choose **More details → Install anyway**. (The app is not on the Play Store.)
@@ -50,5 +57,3 @@ Security notes: the repo is public, so for that one day anyone signed in to GitH
 ## Building
 
 Everything builds in GitHub Actions: each push runs the unit tests and lint and builds both APKs (downloadable from the run page under *Artifacts* for 14 days). Pushing a tag such as `v0.1.0-m1` publishes a GitHub Release.
-
-*(Backend setup, API keys and "adding a new source" sections will be added in milestone 5.)*
