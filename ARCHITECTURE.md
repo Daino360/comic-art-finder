@@ -22,7 +22,7 @@ Key design choice: **the app holds the catalogue and does search, filtering and 
 ## 2. Android app
 
 - Kotlin, Jetpack Compose, Material 3 (light/dark, dynamic colour on Android 12+), Room, WorkManager, Kotlin coroutines/Flow, Coil for images, OkHttp + kotlinx.serialization. Simple manual dependency container instead of Hilt (fewer build moving parts; decided in milestone 1).
-- minSdk 28 (Android 9), compileSdk/targetSdk 36, AGP 9.5.3, Kotlin 2.5.0, Gradle 9.9.4 (versions checked against Google Maven / Maven Central on 2026-12-23).
+- minSdk 28 (Android 9), compileSdk 37.2, targetSdk 36, AGP 9.5.3, Kotlin 2.5.0, Gradle 9.9.4 (versions checked against Google Maven / Maven Central on 2026-12-23).
 - All UI text in `strings.xml` (English), plural resources, no hard-coded strings → ready for translation.
 - Modules:
   - `:core:model` — pure Kotlin data model + logic (filters, sorting, aliases/fuzzy matching, currency conversion, safety-filter rules, notification triggering). Unit-tested on the JVM, no Android needed.
@@ -39,9 +39,12 @@ Key design choice: **the app holds the catalogue and does search, filtering and 
 5. **Following & notifications settings** — follow artist / character / comic / saved search; switches for each notification type; list of hidden listings/sellers.
 
 ### Search, aliases, typo tolerance
-- Room FTS4 table over title, artists, characters, comic title, series, publisher.
-- `aliases.json` dictionary shipped with the app and updatable from the backend: canonical name ↔ variants (Moebius ↔ Jean Giraud ↔ Gir; Topolino ↔ Mickey Mouse ↔ Mickey; Tintin ↔ Tim; Astérix ↔ Asterix…). Queries are normalised (lower-case, accents removed) and expanded to all aliases.
-- Typo tolerance: if a term has no exact hit, match against the dictionary and indexed names using Damerau-Levenshtein distance (≤1 for short words, ≤2 for longer) and suggest "Did you mean…".
+- Implemented in `:core:model` (`model/search/`), in memory over the Room-cached catalogue (decided in milestone 2: simpler than SQLite FTS, one code path that is fully unit-tested, fast enough for tens of thousands of listings).
+- Searched fields: artists, characters, comic title, series, publisher, title. Text is normalised (lower case, accents removed).
+- `aliases.json` (in `core/model/src/main/resources`) maps canonical names to variants (Moebius ↔ Jean Giraud ↔ Gir; Topolino ↔ Mickey Mouse; Tintin ↔ Kuifje…). A query equal to any name of a group also searches all the group's names. Later updatable from the backend.
+- Every word must match a word of the listing; the last word may be a prefix (search-as-you-type).
+- Typo tolerance only if nothing matches exactly: optimal-string-alignment distance ≤ 1 for 4–7 letters, ≤ 2 for 8+, none for ≤ 3; "Did you mean …?" from the alias dictionary.
+- Filters treat "unknown" as not matching a set filter (no guessing). Price filter/sort convert with the exchange rates; listings without a price or without a rate are excluded from price filters and sorted last.
 
 ### Notifications (all computed on the phone)
 - Triggers: (a) new listing matches something followed or a saved search; (b) favourite's price drops (compared in the listing's original currency); (c) followed/favourite auction ends within the chosen lead time (default 3 h).

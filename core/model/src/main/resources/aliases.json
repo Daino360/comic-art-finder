@@ -1,0 +1,378 @@
+[
+ {
+  "canonical": "Moebius",
+  "kind": "ARTIST",
+  "variants": [
+   "Jean Giraud",
+   "Gir",
+   "Mœbius"
+  ]
+ },
+ {
+  "canonical": "Hergé",
+  "kind": "ARTIST",
+  "variants": [
+   "Herge",
+   "Georges Remi",
+   "Georges Prosper Remi"
+  ]
+ },
+ {
+  "canonical": "Jijé",
+  "kind": "ARTIST",
+  "variants": [
+   "Jije",
+   "Joseph Gillain"
+  ]
+ },
+ {
+  "canonical": "André Franquin",
+  "kind": "ARTIST",
+  "variants": [
+   "Franquin"
+  ]
+ },
+ {
+  "canonical": "Albert Uderzo",
+  "kind": "ARTIST",
+  "variants": [
+   "Uderzo"
+  ]
+ },
+ {
+  "canonical": "Peyo",
+  "kind": "ARTIST",
+  "variants": [
+   "Pierre Culliford"
+  ]
+ },
+ {
+  "canonical": "Morris",
+  "kind": "ARTIST",
+  "variants": [
+   "Maurice de Bevere"
+  ]
+ },
+ {
+  "canonical": "Jack Kirby",
+  "kind": "ARTIST",
+  "variants": [
+   "Jacob Kurtzberg",
+   "Kirby"
+  ]
+ },
+ {
+  "canonical": "Steve Ditko",
+  "kind": "ARTIST",
+  "variants": [
+   "Ditko"
+  ]
+ },
+ {
+  "canonical": "Will Eisner",
+  "kind": "ARTIST",
+  "variants": [
+   "Eisner"
+  ]
+ },
+ {
+  "canonical": "Carl Barks",
+  "kind": "ARTIST",
+  "variants": [
+   "Barks"
+  ]
+ },
+ {
+  "canonical": "Romano Scarpa",
+  "kind": "ARTIST",
+  "variants": [
+   "Scarpa"
+  ]
+ },
+ {
+  "canonical": "Giorgio Cavazzano",
+  "kind": "ARTIST",
+  "variants": [
+   "Cavazzano"
+  ]
+ },
+ {
+  "canonical": "Hugo Pratt",
+  "kind": "ARTIST",
+  "variants": [
+   "Pratt"
+  ]
+ },
+ {
+  "canonical": "Milo Manara",
+  "kind": "ARTIST",
+  "variants": [
+   "Manara",
+   "Maurilio Manara"
+  ]
+ },
+ {
+  "canonical": "Guido Crepax",
+  "kind": "ARTIST",
+  "variants": [
+   "Crepax",
+   "Guido Crepas"
+  ]
+ },
+ {
+  "canonical": "Francisco Ibáñez",
+  "kind": "ARTIST",
+  "variants": [
+   "Francisco Ibanez",
+   "Ibáñez",
+   "Ibanez"
+  ]
+ },
+ {
+  "canonical": "Osamu Tezuka",
+  "kind": "ARTIST",
+  "variants": [
+   "Tezuka",
+   "手塚治虫"
+  ]
+ },
+ {
+  "canonical": "Frank Frazetta",
+  "kind": "ARTIST",
+  "variants": [
+   "Frazetta"
+  ]
+ },
+ {
+  "canonical": "Mickey Mouse",
+  "kind": "CHARACTER",
+  "variants": [
+   "Topolino",
+   "Mickey",
+   "Mickey Maus",
+   "Micky Maus",
+   "Ratón Mickey"
+  ]
+ },
+ {
+  "canonical": "Donald Duck",
+  "kind": "CHARACTER",
+  "variants": [
+   "Paperino",
+   "Donald",
+   "Pato Donald",
+   "Donald Fauntleroy Duck"
+  ]
+ },
+ {
+  "canonical": "Scrooge McDuck",
+  "kind": "CHARACTER",
+  "variants": [
+   "Uncle Scrooge",
+   "Zio Paperone",
+   "Picsou",
+   "Balthazar Picsou",
+   "Dagobert Duck",
+   "Tío Gilito",
+   "Rico McPato"
+  ]
+ },
+ {
+  "canonical": "Goofy",
+  "kind": "CHARACTER",
+  "variants": [
+   "Pippo",
+   "Dingo",
+   "Tribilín"
+  ]
+ },
+ {
+  "canonical": "Tintin",
+  "kind": "CHARACTER",
+  "variants": [
+   "Kuifje",
+   "Tintín"
+  ]
+ },
+ {
+  "canonical": "Astérix",
+  "kind": "CHARACTER",
+  "variants": [
+   "Asterix",
+   "Astérix le Gaulois"
+  ]
+ },
+ {
+  "canonical": "Spirou",
+  "kind": "CHARACTER",
+  "variants": [
+   "Robbedoes"
+  ]
+ },
+ {
+  "canonical": "Gaston Lagaffe",
+  "kind": "CHARACTER",
+  "variants": [
+   "Gaston",
+   "Guust Flater"
+  ]
+ },
+ {
+  "canonical": "The Smurfs",
+  "kind": "CHARACTER",
+  "variants": [
+   "Smurfs",
+   "Les Schtroumpfs",
+   "Schtroumpfs",
+   "I Puffi",
+   "Puffi",
+   "Los Pitufos",
+   "Pitufos",
+   "Die Schlümpfe",
+   "Schlümpfe",
+   "De Smurfen"
+  ]
+ },
+ {
+  "canonical": "Lucky Luke",
+  "kind": "CHARACTER",
+  "variants": []
+ },
+ {
+  "canonical": "Blueberry",
+  "kind": "CHARACTER",
+  "variants": [
+   "Lieutenant Blueberry",
+   "Fort Navajo"
+  ]
+ },
+ {
+  "canonical": "Corto Maltese",
+  "kind": "CHARACTER",
+  "variants": []
+ },
+ {
+  "canonical": "Tex Willer",
+  "kind": "CHARACTER",
+  "variants": [
+   "Tex"
+  ]
+ },
+ {
+  "canonical": "Diabolik",
+  "kind": "CHARACTER",
+  "variants": []
+ },
+ {
+  "canonical": "Dylan Dog",
+  "kind": "CHARACTER",
+  "variants": []
+ },
+ {
+  "canonical": "Mortadelo y Filemón",
+  "kind": "CHARACTER",
+  "variants": [
+   "Mortadelo",
+   "Filemón",
+   "Mort & Phil",
+   "Mort and Phil",
+   "Clever & Smart",
+   "Clever und Smart"
+  ]
+ },
+ {
+  "canonical": "Spider-Man",
+  "kind": "CHARACTER",
+  "variants": [
+   "Spiderman",
+   "Spider Man",
+   "Uomo Ragno",
+   "L'Uomo Ragno",
+   "L'Homme-Araignée",
+   "Hombre Araña",
+   "El Hombre Araña"
+  ]
+ },
+ {
+  "canonical": "Batman",
+  "kind": "CHARACTER",
+  "variants": [
+   "Bruce Wayne"
+  ]
+ },
+ {
+  "canonical": "Superman",
+  "kind": "CHARACTER",
+  "variants": [
+   "Clark Kent"
+  ]
+ },
+ {
+  "canonical": "Wonder Woman",
+  "kind": "CHARACTER",
+  "variants": [
+   "Diana Prince"
+  ]
+ },
+ {
+  "canonical": "Captain America",
+  "kind": "CHARACTER",
+  "variants": [
+   "Capitan America",
+   "Capitán América",
+   "Steve Rogers"
+  ]
+ },
+ {
+  "canonical": "Conan the Barbarian",
+  "kind": "CHARACTER",
+  "variants": [
+   "Conan",
+   "Conan il Barbaro",
+   "Conan le Barbare"
+  ]
+ },
+ {
+  "canonical": "Astro Boy",
+  "kind": "CHARACTER",
+  "variants": [
+   "Tetsuwan Atom",
+   "鉄腕アトム"
+  ]
+ },
+ {
+  "canonical": "Topolino",
+  "kind": "COMIC",
+  "variants": [
+   "Topolino libretto"
+  ]
+ },
+ {
+  "canonical": "Le Journal de Mickey",
+  "kind": "COMIC",
+  "variants": [
+   "Journal de Mickey"
+  ]
+ },
+ {
+  "canonical": "Tales from the Crypt",
+  "kind": "COMIC",
+  "variants": []
+ },
+ {
+  "canonical": "The Amazing Spider-Man",
+  "kind": "COMIC",
+  "variants": [
+   "Amazing Spider-Man"
+  ]
+ },
+ {
+  "canonical": "Valérian",
+  "kind": "CHARACTER",
+  "variants": [
+   "Valerian",
+   "Valérian et Laureline",
+   "Valerian and Laureline"
+  ]
+ }
+]

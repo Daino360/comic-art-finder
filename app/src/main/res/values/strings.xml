@@ -2,12 +2,95 @@
 <resources>
     <!-- app_name is defined per flavour in app/build.gradle.kts -->
     <string name="listings_title">Original comic art</string>
-    <string name="empty_live">No live sources are connected yet. Listings will appear here once the backend is running.</string>
+    <string name="empty_live">No live sources are connected yet. Listings will appear here once the backend is running. You can already search the sites below.</string>
     <string name="unknown">unknown</string>
     <string name="price_not_stated">Price not stated</string>
     <string name="source_label">Source: %1$s</string>
     <string name="by_artists">by %1$s</string>
     <string name="ends_at">Auction ends %1$s</string>
+    <string name="converted_price">≈ %1$s</string>
+
+    <!-- Search -->
+    <string name="search_hint">Artist, character or comic</string>
+    <string name="search_clear">Clear</string>
+    <string name="did_you_mean">Did you mean %1$s?</string>
+    <string name="typo_note">No exact match. Showing close spellings.</string>
+    <string name="no_results">No listings match. Try fewer filters, or search the sites below.</string>
+    <string name="section_ebay">From eBay</string>
+    <string name="section_ebay_note">eBay listings are shown separately, as eBay requires.</string>
+    <string name="section_others">Other sources</string>
+    <string name="kind_artist">artist</string>
+    <string name="kind_character">character</string>
+    <string name="kind_comic">comic</string>
+    <string name="rates_unavailable">Currency conversion is not available yet: listings in other currencies are hidden by the price filter.</string>
+    <string name="rates_date">Exchange rates of %1$s (European Central Bank).</string>
+
+    <!-- Toolbar -->
+    <string name="filters">Filters</string>
+    <string name="filters_count">Filters (%1$d)</string>
+    <string name="sort">Sort: %1$s</string>
+    <string name="sort_newest">Newest</string>
+    <string name="sort_price_low_high">Price: low to high</string>
+    <string name="sort_price_high_low">Price: high to low</string>
+    <string name="sort_ending_soon">Ending soonest</string>
+    <string name="save_search">Save search</string>
+    <string name="saved_searches">Saved</string>
+    <string name="saved_searches_title">Saved searches</string>
+    <string name="saved_searches_empty">No saved searches yet. Set up a search and tap “Save search”.</string>
+    <string name="save_search_name">Name</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="saved_search_summary_all">All listings</string>
+
+    <!-- Filters sheet -->
+    <string name="filters_title">Filters</string>
+    <string name="filter_reset">Reset</string>
+    <string name="filter_apply">Show results</string>
+    <string name="filter_price">Price</string>
+    <string name="filter_price_min">Min</string>
+    <string name="filter_price_max">Max</string>
+    <string name="filter_currency">Currency</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_colour">Colour</string>
+    <string name="filter_year">Publication year</string>
+    <string name="filter_year_from">From</string>
+    <string name="filter_year_to">To</string>
+    <string name="filter_language">Comic language</string>
+    <string name="filter_country">Country</string>
+    <string name="filter_publisher">Publisher</string>
+    <string name="filter_signed">Signed only</string>
+    <string name="filter_certificate">With certificate of authenticity only</string>
+    <string name="filter_sale_format">Sale format</string>
+    <string name="filter_ending">Auction ending within</string>
+    <string name="filter_ending_any">Any time</string>
+    <string name="filter_source">Source</string>
+    <string name="filter_unknown_note">Listings whose value is unknown are hidden when a filter is set.</string>
+    <string name="filter_none_available">No values in the current listings.</string>
+    <plurals name="hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <string name="colour_bw">Black and white</string>
+    <string name="colour_colour">Colour</string>
+    <string name="colour_mixed">Mixed</string>
+
+    <!-- Link-out -->
+    <string name="linkout_title">Search on other sites</string>
+    <string name="linkout_note">These sites don’t share their listings with this app. Each button opens the site’s own search in your browser (or its original-art section, if it has no search link).</string>
+    <string name="linkout_section_only">%1$s (section)</string>
+    <string name="linkout_warning_provenance">%1$s: check provenance carefully. This shop has sold manga pages later reported as stolen or improperly acquired.</string>
+    <string name="region_worldwide">Worldwide</string>
+    <string name="region_france_belgium">France and Belgium</string>
+    <string name="region_italy">Italy</string>
+    <string name="region_spain">Spain</string>
+    <string name="region_usa">USA</string>
+    <string name="region_japan">Japan</string>
 
     <string name="sale_fixed_price">Fixed price</string>
     <string name="sale_auction">Auction</string>
