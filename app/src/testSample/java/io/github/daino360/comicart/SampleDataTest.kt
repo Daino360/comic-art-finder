@@ -19,7 +19,7 @@ class SampleDataTest {
             assertEquals(it.id, SourceTier.SAMPLE, it.source.tier)
             assertTrue(it.id, it.source.name.contains("not real"))
             assertTrue(it.id, it.url.startsWith("https://example.com/"))
-            assertTrue(it.id, it.images.isEmpty())
+            assertTrue(it.id, it.images.all { image -> image.url.startsWith("asset:sample_") })
         }
     }
 
