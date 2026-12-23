@@ -20,6 +20,7 @@ class ComicArtApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        ListingCheckJob.schedule(this)
     }
 }
 

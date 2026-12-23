@@ -6,11 +6,14 @@
     <string name="follow">Follow</string>
     <string name="remove">Remove</string>
     <string name="notifications">Notifications</string>
-    <string name="notifications_later">Your choices are saved. Notifications are not sent yet.</string>
+    <string name="notifications_later">For followed names and saved searches. Checked about every 6 hours.</string>
     <string name="notify_new">New listings</string>
     <string name="notify_auction">Auctions ending soon</string>
     <string name="hidden_items">Hidden items</string>
     <string name="nothing_hidden">Nothing is hidden.</string>
     <string name="hidden_source">Source: %1$s</string>
     <string name="unhide">Unhide</string>
+    <string name="check_now">Check now</string>
+    <string name="alert_new">%1$d matching listings</string>
+    <string name="alert_auction">%1$d auctions ending within 24 hours</string>
 </resources>

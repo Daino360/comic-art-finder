@@ -1,5 +1,12 @@
 package io.github.daino360.comicart.ui
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.rememberCoroutineScope
+import io.github.daino360.comicart.ListingCheckJob
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,6 +48,12 @@ fun SettingsScreen(onBack: () -> Unit) {
     val flow = remember { container.listings.observeIncludingHidden() }
     val all by flow.collectAsStateWithLifecycle(emptyList<Listing>())
     var name by rememberSaveable { mutableStateOf("") }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    fun askPermission() {
+        if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
 
     Scaffold(
         topBar = {
@@ -79,9 +92,14 @@ fun SettingsScreen(onBack: () -> Unit) {
             Text(stringResource(R.string.notifications_later), style = MaterialTheme.typography.bodySmall)
             Toggle(stringResource(R.string.notify_new), settings.notifyNewListings) {
                 container.settings.update(settings.copy(notifyNewListings = it))
+                if (it) askPermission()
             }
             Toggle(stringResource(R.string.notify_auction), settings.notifyAuctionEnding) {
                 container.settings.update(settings.copy(notifyAuctionEnding = it))
+                if (it) askPermission()
+            }
+            TextButton(onClick = { scope.launch { ListingCheckJob.check(context.applicationContext) } }) {
+                Text(stringResource(R.string.check_now))
             }
 
             Text(stringResource(R.string.hidden_items), style = MaterialTheme.typography.titleMedium)
