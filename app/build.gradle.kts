@@ -15,7 +15,11 @@ val hasReleaseKey = !keystoreFile.isNullOrBlank() && !keystorePassword.isNullOrB
 
 android {
     namespace = "io.github.daino360.comicart"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.daino360.comicart"
