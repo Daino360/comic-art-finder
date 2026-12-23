@@ -23,6 +23,19 @@ class SampleDataTest {
         }
     }
 
+    @Test fun everyImageFileExistsAndIsLabelledAsSample() {
+        val images = listings.flatMap { it.images }
+        assertTrue(images.size >= 10)
+        images.forEach {
+            assertTrue(it.url, File("src/sample/assets/" + it.url.removePrefix("asset:")).length() > 0)
+            assertTrue(it.url, it.credit.contains("not real"))
+        }
+    }
+
+    @Test fun oneListingHasNoImageSoTheEmptyStateCanBeTested() {
+        assertTrue(listings.any { it.images.isEmpty() })
+    }
+
     @Test fun idsAreUnique() {
         assertEquals(listings.size, listings.map { it.id }.toSet().size)
     }

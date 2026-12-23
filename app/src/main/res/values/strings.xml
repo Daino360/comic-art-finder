@@ -4,6 +4,7 @@
     <string name="listings_title">Original comic art</string>
     <string name="empty_live">No seller shares its listings with this app yet, so there are no listings to show here. Search the sellers’ own sites with the buttons below, or browse the sellers list.</string>
     <string name="unknown">unknown</string>
+    <string name="no_image_short">No image</string>
     <string name="price_not_stated">Price not stated</string>
     <string name="source_label">Source: %1$s</string>
     <string name="by_artists">by %1$s</string>
@@ -13,6 +14,7 @@
     <!-- Search -->
     <string name="search_hint">Artist, character or comic</string>
     <string name="search_clear">Clear</string>
+    <string name="alternatives_title">Also try these names:</string>
     <string name="did_you_mean">Did you mean %1$s?</string>
     <string name="typo_note">No exact match. Showing close spellings.</string>
     <string name="no_results">No listings match. Try fewer filters, or search the sites below.</string>

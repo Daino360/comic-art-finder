@@ -6,11 +6,12 @@ An Android app that brings listings of **original** comic art (never prints or r
 - How it is built: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Where the work stands: [PROGRESS.md](PROGRESS.md)
 
-> Version 1.1. eBay is a link button only, with no integration. **No seller shares its listings with the app**, so the normal app has no listings of its own: it offers search, a **Sellers list** (what we found out about 35 sellers, with buttons to their websites), favourites and settings. The SAMPLE app shows every feature with invented data. Real listings need permission from the sellers (see `docs/permission-emails.md`).
+> Version 1.2. eBay is a link button only, with no integration. **No seller shares its listings with the app**, so the normal app has no listings of its own: it offers search, a **Sellers list** (what we found out about 35 sellers, with buttons to their websites), favourites and settings. The SAMPLE app shows every feature with invented data. Real listings need permission from the sellers (see `docs/permission-emails.md`).
 
 ## Features
 
-- Search with filters, sorting, saved searches and buttons to sellers’ websites (under the results).
+- Search that forgives other spellings and sound-alikes (Mobius finds Moebius), understands pen names and part of a name, and suggests “Also try” names. Filters, sorting, saved searches and buttons to sellers’ websites (under the results).
+- A picture for every listing in the results list, and zoomable pictures on the detail page (only for listings whose source allows showing them).
 - **Sellers list:** 35 auction houses, galleries, dealers and platforms, grouped by region, with what we found out about each, warnings where needed, and buttons to open their site or search it.
 - Detail page with images, zoom, all stated fields, similar pieces and hiding.
 - Favourites with notes, and backup of favourites, notes and hidden items.

@@ -10,6 +10,9 @@ The app runs entirely on the phone. **There is no backend and no server, and eBa
 - **Where real listings could come from:** only from a seller that gives written permission or a feed (drafts in `docs/permission-emails.md`). That would need a small backend, which is described below as the original plan.
 - **Privacy:** no account, no analytics, nothing leaves the phone except opening a seller's website in the browser.
 
+- **Search:** in memory on the phone. Exact words and aliases first (also part of an alias name); only if nothing matches, spelling slips and sound-alikes (`Phonetic` key plus an edit-distance limit). `alternativeNames` gives the “Also try” names used for the sellers’ own sites.
+- **Pictures:** `ImageLoader` loads app files (`asset:`) or web addresses, scaled down and cached; the list shows the first picture of each listing.
+
 Known limits: no collections or report button yet, no price-drop alerts, backup excludes saved searches, followed names and notification choices, and favourites of a listing that disappears are not kept as a snapshot.
 
 ---

@@ -1,6 +1,5 @@
 package io.github.daino360.comicart.ui.detail
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,7 +33,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.daino360.comicart.R
 import io.github.daino360.comicart.model.ListingImage
-import java.net.URL
+import io.github.daino360.comicart.ui.common.ImageLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -51,16 +50,7 @@ fun Gallery(images: List<ListingImage>) {
 private fun GalleryImage(image: ListingImage) {
     val context = LocalContext.current
     val bitmap by produceState<ImageBitmap?>(null, image.url) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                val stream = if (image.url.startsWith("asset:")) {
-                    context.assets.open(image.url.removePrefix("asset:"))
-                } else {
-                    URL(image.url).openStream()
-                }
-                stream.use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
-            }.getOrNull()
-        }
+        value = withContext(Dispatchers.IO) { ImageLoader.load(context, image.url, 2048)?.asImageBitmap() }
     }
     var zoomed by remember { mutableStateOf(false) }
     val loaded = bitmap

@@ -38,6 +38,8 @@ data class SearchUiState(
     val sort: SortOrder = SortOrder.NEWEST,
     val result: SearchResult? = null,
     val suggestions: List<Suggestion> = emptyList(),
+    /** Other names for the query, to try on sellers' sites. */
+    val alternatives: List<String> = emptyList(),
     val saved: List<SavedSearch> = emptyList(),
     val facets: Facets = Facets(),
 )
@@ -67,6 +69,7 @@ class SearchViewModel(
                     sort = s,
                     result = engine.search(items, q, f, s, rates, System.currentTimeMillis()),
                     suggestions = engine.suggest(items, q),
+                    alternatives = engine.alternativeNames(q),
                     saved = saved,
                     facets = facets(items),
                 )

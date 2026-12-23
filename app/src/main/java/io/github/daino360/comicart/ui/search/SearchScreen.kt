@@ -57,6 +57,7 @@ import io.github.daino360.comicart.model.ExchangeRates
 import io.github.daino360.comicart.model.search.LinkOutSources
 import io.github.daino360.comicart.model.search.SavedSearch
 import io.github.daino360.comicart.model.search.SortOrder
+import io.github.daino360.comicart.ui.common.AlternativeNames
 import io.github.daino360.comicart.ui.common.ListingCard
 import io.github.daino360.comicart.ui.format.Labels
 
@@ -221,6 +222,9 @@ private fun Results(
                     TextButton(onClick = { onQuery(suggestion) }) { Text(stringResource(R.string.did_you_mean, suggestion)) }
                 }
             }
+        }
+        if (state.alternatives.isNotEmpty()) {
+            item { AlternativeNames(state.alternatives, onQuery) }
         }
         item {
             Column {

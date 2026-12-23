@@ -58,7 +58,9 @@ class SearchEngine(private val aliases: AliasDictionary) {
         tokens.any { tok ->
             tok == term ||
                 (isLast && term.length >= 2 && tok.startsWith(term)) ||
-                (fuzzy && Fuzzy.isClose(term, tok))
+                (fuzzy && Fuzzy.isSimilar(term, tok)) ||
+                // A slip in a word the user has not finished typing: "moebus" ~ "moebius".
+                (fuzzy && isLast && term.length >= 4 && tok.length > term.length && Fuzzy.isSimilar(term, tok.take(term.length)))
         }
 
     private fun docMatches(doc: Doc, alts: List<List<String>>, fuzzy: Boolean): Boolean =
@@ -78,7 +80,7 @@ class SearchEngine(private val aliases: AliasDictionary) {
         var didYouMean: String? = null
         val matched = if (q.isEmpty()) filtered else {
             val docs = filtered.map(::index)
-            val exactAlts = alternatives(q, aliases.exact(q))
+            val exactAlts = alternatives(q, (aliases.exact(q) + aliases.containing(q)).distinct())
             val exact = docs.filter { docMatches(it, exactAlts, fuzzy = false) }
             if (exact.isNotEmpty()) exact.map { it.listing } else {
                 usedTypos = true
@@ -90,6 +92,21 @@ class SearchEngine(private val aliases: AliasDictionary) {
         }
         val sorted = sort(matched, sort, filter.currency, rates, nowEpochMs)
         return SearchResult(sorted, usedTypos && matched.isNotEmpty(), didYouMean)
+    }
+
+    /**
+     * Other names for what the user typed, to try on the sellers' own sites (which do not tolerate typos):
+     * "mobius" gives Moebius, Jean Giraud, Gir. Empty if the query is blank or matches no known name.
+     */
+    fun alternativeNames(query: String, limit: Int = 6): List<String> {
+        val q = Text.normalize(query)
+        if (q.isEmpty()) return emptyList()
+        var groups = (aliases.exact(q) + aliases.containing(q)).distinct()
+        if (groups.isEmpty()) groups = aliases.close(q)
+        val seen = mutableSetOf(q)
+        val names = mutableListOf<String>()
+        for (g in groups) for (name in g.allNames) if (seen.add(Text.normalize(name))) names += name
+        return names.take(limit)
     }
 
     /** Autocomplete from the alias dictionary and from names present in the catalogue. */
@@ -110,7 +127,7 @@ class SearchEngine(private val aliases: AliasDictionary) {
         }
         val all = candidates.entries
         val starts = all.filter { (k, _) -> k.startsWith(p) || k.split(' ').any { it.startsWith(p) } }
-        val result = if (starts.isNotEmpty()) starts else all.filter { (k, _) -> k.split(' ').any { Fuzzy.isClose(p, it) } }
+        val result = if (starts.isNotEmpty()) starts else all.filter { (k, _) -> k.split(' ').any { Fuzzy.isSimilar(p, it) } }
         return result.sortedBy { it.key.length }.take(limit).map { it.value }
     }
 

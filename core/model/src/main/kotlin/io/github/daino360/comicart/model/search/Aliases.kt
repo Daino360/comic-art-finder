@@ -19,12 +19,40 @@ class AliasDictionary(val groups: List<AliasGroup>) {
         groups.forEach { g -> g.allNames.map(Text::normalize).distinct().forEach { getOrPut(it) { mutableListOf() }.add(g) } }
     }
 
+    /** For each group, the words of each of its names (normalised). */
+    private val nameWords: List<Pair<AliasGroup, List<Set<String>>>> =
+        groups.map { g -> g to g.allNames.map { Text.tokens(it).toSet() } }
+
     /** Groups whose name equals the normalised query exactly. */
     fun exact(normalizedQuery: String): List<AliasGroup> = byName[normalizedQuery].orEmpty()
 
-    /** Groups whose name is within typo distance of the normalised query (whole-name comparison). */
-    fun close(normalizedQuery: String): List<AliasGroup> =
-        byName.entries.filter { (name, _) -> Fuzzy.isClose(normalizedQuery, name) }.flatMap { it.value }.distinct()
+    /**
+     * Groups with a name that contains every word of the query: "giraud" finds Moebius (Jean Giraud),
+     * "mouse" finds Mickey Mouse. Needs at least one word of 4+ letters, so "man" or "the" match nothing.
+     */
+    fun containing(normalizedQuery: String): List<AliasGroup> {
+        val words = normalizedQuery.split(' ').filter { it.isNotEmpty() }
+        if (words.none { it.length >= 4 }) return emptyList()
+        return nameWords.filter { (_, names) -> names.any { name -> words.all { it in name } } }.map { it.first }
+    }
+
+    /**
+     * Groups whose name sounds or is spelt almost like the query: the whole name is similar
+     * ("mobius" ~ "moebius"), or every word of the query is similar to a word of the group's names
+     * ("girod" ~ "giraud").
+     */
+    fun close(normalizedQuery: String): List<AliasGroup> {
+        val words = normalizedQuery.split(' ').filter { it.isNotEmpty() }
+        if (words.isEmpty()) return emptyList()
+        val whole = byName.entries.filter { (name, _) -> Fuzzy.isSimilar(normalizedQuery, name) }.flatMap { it.value }
+        val partial = if (words.none { it.length >= 4 }) emptyList() else {
+            nameWords.filter { (_, names) ->
+                val vocabulary = names.flatten()
+                words.all { w -> vocabulary.any { it == w || Fuzzy.isSimilar(w, it) } }
+            }.map { it.first }
+        }
+        return (whole + partial).distinct()
+    }
 
     fun allNames(): Set<String> = byName.keys
 

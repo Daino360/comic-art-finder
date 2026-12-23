@@ -23,15 +23,19 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.daino360.comicart.R
+import io.github.daino360.comicart.container
 import io.github.daino360.comicart.model.search.LinkOutSource
 import io.github.daino360.comicart.model.search.LinkOutSources
+import io.github.daino360.comicart.ui.common.AlternativeNames
 import io.github.daino360.comicart.ui.format.Labels
 
 /**
@@ -43,6 +47,8 @@ import io.github.daino360.comicart.ui.format.Labels
 fun DirectoryScreen(initialQuery: String, onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf(initialQuery) }
     val grouped = LinkOutSources.all.groupBy { it.region }
+    val engine = LocalContext.current.container.searchEngine
+    val alternatives = remember(query) { engine.alternativeNames(query) }
 
     Scaffold(
         topBar = {
@@ -67,6 +73,7 @@ fun DirectoryScreen(initialQuery: String, onBack: () -> Unit) {
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    if (alternatives.isNotEmpty()) AlternativeNames(alternatives) { query = it }
                     Text(
                         stringResource(R.string.directory_count, LinkOutSources.all.size),
                         style = MaterialTheme.typography.labelLarge,
