@@ -2,7 +2,7 @@
 <resources>
     <!-- app_name is defined per flavour in app/build.gradle.kts -->
     <string name="listings_title">Original comic art</string>
-    <string name="empty_live">No live sources are connected yet. Listings will appear here once the backend is running. You can already search the sites below.</string>
+    <string name="empty_live">No seller shares its listings with this app yet, so there are no listings to show here. Search the sellers’ own sites with the buttons below, or browse the sellers list.</string>
     <string name="unknown">unknown</string>
     <string name="price_not_stated">Price not stated</string>
     <string name="source_label">Source: %1$s</string>
@@ -16,9 +16,6 @@
     <string name="did_you_mean">Did you mean %1$s?</string>
     <string name="typo_note">No exact match. Showing close spellings.</string>
     <string name="no_results">No listings match. Try fewer filters, or search the sites below.</string>
-    <string name="section_ebay">From eBay</string>
-    <string name="section_ebay_note">eBay listings are shown separately, as eBay requires.</string>
-    <string name="section_others">Other sources</string>
     <string name="kind_artist">artist</string>
     <string name="kind_character">character</string>
     <string name="kind_comic">comic</string>
@@ -85,6 +82,24 @@
     <string name="linkout_note">These sites don’t share their listings with this app. Each button opens the site’s own search in your browser (or its original-art section, if it has no search link).</string>
     <string name="linkout_section_only">%1$s (section)</string>
     <string name="linkout_warning_provenance">%1$s: check provenance carefully. This shop has sold manga pages later reported as stolen or improperly acquired.</string>
+    <string name="linkout_warning_fakes">%1$s: many fakes, traced copies and prints are reported here. Check the seller and every listing carefully.</string>
+    <string name="linkout_warning_prints">%1$s: some lots are prints, not original art. Check each lot.</string>
+    <string name="linkout_see_all">About these sellers</string>
+
+    <!-- Sellers directory -->
+    <string name="directory_title">Sellers</string>
+    <string name="directory_intro">Sellers and platforms of original comic art that we looked into. None of them shares its listings with this app, so the app copies nothing from them: the buttons just open their own websites. What is said about each seller comes from our research (see SOURCES.md). It is not a recommendation or a guarantee.</string>
+    <string name="directory_search_hint">Search the sellers’ sites for…</string>
+    <string name="directory_open">Open site</string>
+    <string name="directory_search_for">Search “%1$s”</string>
+    <string name="directory_count">%1$d sellers</string>
+    <string name="kind_auction_house">Auction house</string>
+    <string name="kind_gallery">Gallery</string>
+    <string name="kind_dealer">Dealer</string>
+    <string name="kind_marketplace">Marketplace or platform</string>
+    <string name="kind_and_country">%1$s · %2$s</string>
+    <string name="channel_new">New matching listings</string>
+    <string name="channel_auctions">Auctions ending soon</string>
     <string name="region_worldwide">Worldwide</string>
     <string name="region_france_belgium">France and Belgium</string>
     <string name="region_italy">Italy</string>

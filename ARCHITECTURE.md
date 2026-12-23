@@ -1,4 +1,21 @@
-# ARCHITECTURE.md — plan (draft, awaiting owner approval)
+# ARCHITECTURE.md
+
+## What is actually built (version 1.1)
+
+The app runs entirely on the phone. **There is no backend and no server, and eBay is not integrated** (owner decision, 2026-12-23).
+
+- **Data model and logic** (`core/model`, plain Kotlin, unit-tested on the JVM): listing model with "unknown" for unstated values, currency conversion, search with aliases and typo tolerance, filters, sorting, "similar pieces", alert matching, and the list of sellers with what we found out about each (`LinkOut.kt`).
+- **App** (`app`, Jetpack Compose and Material 3): search screen, filter sheet, saved searches (Room database), detail page with zoomable images, favourites with notes and backup file (saved on the phone), settings (follow names, notification choices, hidden listings and sellers), **Sellers list**, local notifications checked about every 6 hours by Android's job scheduler.
+- **Two flavours:** `sample` contains 12 invented, clearly labelled listings and test exchange rates; `live` contains no listings. CI fails the build if sample data appears in the real APK.
+- **Where real listings could come from:** only from a seller that gives written permission or a feed (drafts in `docs/permission-emails.md`). That would need a small backend, which is described below as the original plan.
+- **Privacy:** no account, no analytics, nothing leaves the phone except opening a seller's website in the browser.
+
+Known limits: no collections or report button yet, no price-drop alerts, backup excludes saved searches, followed names and notification choices, and favourites of a listing that disappears are not kept as a snapshot.
+
+---
+
+## Original plan (not built: backend, eBay, push) — kept for reference
+
 
 ## 1. Big picture
 

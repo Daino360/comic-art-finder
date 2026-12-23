@@ -18,15 +18,13 @@ data class SavedSearch(
 )
 
 data class SearchResult(
-    /** eBay listings: shown in their own section, never mixed with other sources (eBay licence). */
-    val ebay: List<Listing>,
-    val others: List<Listing>,
+    val listings: List<Listing>,
     /** True when nothing matched exactly and results come from typo tolerance. */
     val usedTypoTolerance: Boolean,
     /** A dictionary name close to the query, offered as "Did you mean …?". */
     val didYouMean: String?,
 ) {
-    val total: Int get() = ebay.size + others.size
+    val total: Int get() = listings.size
 }
 
 data class Suggestion(val text: String, val kind: NameKind)
@@ -91,8 +89,7 @@ class SearchEngine(private val aliases: AliasDictionary) {
             }
         }
         val sorted = sort(matched, sort, filter.currency, rates, nowEpochMs)
-        val (ebay, others) = sorted.partition { it.source.id == EBAY_SOURCE_ID }
-        return SearchResult(ebay, others, usedTypos && matched.isNotEmpty(), didYouMean)
+        return SearchResult(sorted, usedTypos && matched.isNotEmpty(), didYouMean)
     }
 
     /** Autocomplete from the alias dictionary and from names present in the catalogue. */
@@ -118,8 +115,6 @@ class SearchEngine(private val aliases: AliasDictionary) {
     }
 
     companion object {
-        const val EBAY_SOURCE_ID = "ebay"
-
         fun sort(
             items: List<Listing>,
             order: SortOrder,

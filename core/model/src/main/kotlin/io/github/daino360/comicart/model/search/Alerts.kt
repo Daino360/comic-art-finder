@@ -24,7 +24,7 @@ fun alerts(
 ): Alerts {
     fun matches(query: String, filter: ListingFilter): List<Listing> {
         val r = engine.search(listings, query, filter, SortOrder.NEWEST, rates, now)
-        return if (r.usedTypoTolerance) emptyList() else r.ebay + r.others
+        return if (r.usedTypoTolerance) emptyList() else r.listings
     }
     val followed = (follows.flatMap { matches(it, ListingFilter()) } + saved.flatMap { matches(it.query, it.filter) })
         .distinctBy { it.id }

@@ -16,16 +16,16 @@ class SearchEngineTest {
         listing("herge", artists = listOf("Hergé"), characters = listOf("Tintin")),
         listing("topo", characters = listOf("Topolino"), comic = "Topolino"),
         listing("mickey", characters = listOf("Mickey Mouse")),
-        listing("ebay1", artists = listOf("Moebius"), source = SearchEngine.EBAY_SOURCE_ID),
+        listing("moebius2", artists = listOf("Moebius"), source = "other-source"),
         listing("other", artists = listOf("Someone Else"), title = "Untitled page"),
     )
 
     private fun ids(q: String) = engine.search(catalogue, q, ListingFilter(), SortOrder.NEWEST, null, NOW)
-        .let { r -> (r.ebay + r.others).map { it.id }.toSet() }
+        .let { r -> r.listings.map { it.id }.toSet() }
 
     @Test fun aliasFindsPenName() {
-        assertEquals(setOf("moebius", "ebay1"), ids("Jean Giraud"))
-        assertEquals(setOf("moebius", "ebay1"), ids("moebius"))
+        assertEquals(setOf("moebius", "moebius2"), ids("Jean Giraud"))
+        assertEquals(setOf("moebius", "moebius2"), ids("moebius"))
     }
 
     @Test fun aliasAcrossLanguages() {
@@ -39,7 +39,7 @@ class SearchEngineTest {
     }
 
     @Test fun prefixOfLastWordMatches() {
-        assertEquals(setOf("moebius", "ebay1"), ids("moeb"))
+        assertEquals(setOf("moebius", "moebius2"), ids("moeb"))
         assertEquals(setOf("herge"), ids("tint"))
     }
 
@@ -47,7 +47,7 @@ class SearchEngineTest {
         val r = engine.search(catalogue, "moebuis", ListingFilter(), SortOrder.NEWEST, null, NOW)
         assertTrue(r.usedTypoTolerance)
         assertEquals("Moebius", r.didYouMean)
-        assertEquals(setOf("moebius", "ebay1"), (r.ebay + r.others).map { it.id }.toSet())
+        assertEquals(setOf("moebius", "moebius2"), r.listings.map { it.id }.toSet())
     }
 
     @Test fun exactMatchDoesNotUseTypoTolerance() {
@@ -62,10 +62,9 @@ class SearchEngineTest {
         assertEquals(emptySet(), ids("xyz"))
     }
 
-    @Test fun ebayIsAlwaysInItsOwnSection() {
+    @Test fun resultCountMatchesListings() {
         val r = engine.search(catalogue, "", ListingFilter(), SortOrder.NEWEST, null, NOW)
-        assertEquals(listOf("ebay1"), r.ebay.map { it.id })
-        assertTrue(r.others.none { it.source.id == SearchEngine.EBAY_SOURCE_ID })
+        assertEquals(catalogue.size, r.listings.size)
         assertEquals(catalogue.size, r.total)
     }
 

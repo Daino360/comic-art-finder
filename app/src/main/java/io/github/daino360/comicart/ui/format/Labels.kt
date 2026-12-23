@@ -5,8 +5,10 @@ import io.github.daino360.comicart.R
 import io.github.daino360.comicart.model.ArtworkType
 import io.github.daino360.comicart.model.ColourMode
 import io.github.daino360.comicart.model.SaleFormat
+import io.github.daino360.comicart.model.search.LinkOutWarning
 import io.github.daino360.comicart.model.search.NameKind
 import io.github.daino360.comicart.model.search.Region
+import io.github.daino360.comicart.model.search.SellerKind
 import io.github.daino360.comicart.model.search.SortOrder
 import java.util.Locale
 
@@ -51,6 +53,19 @@ object Labels {
         NameKind.ARTIST -> R.string.kind_artist
         NameKind.CHARACTER -> R.string.kind_character
         NameKind.COMIC -> R.string.kind_comic
+    }
+
+    @StringRes fun warning(w: LinkOutWarning): Int = when (w) {
+        LinkOutWarning.PROVENANCE_RISK -> R.string.linkout_warning_provenance
+        LinkOutWarning.FAKES_COMMON -> R.string.linkout_warning_fakes
+        LinkOutWarning.PRINTS_MIXED_IN -> R.string.linkout_warning_prints
+    }
+
+    @StringRes fun kind(k: SellerKind): Int = when (k) {
+        SellerKind.AUCTION_HOUSE -> R.string.kind_auction_house
+        SellerKind.GALLERY -> R.string.kind_gallery
+        SellerKind.DEALER -> R.string.kind_dealer
+        SellerKind.MARKETPLACE -> R.string.kind_marketplace
     }
 
     @StringRes fun region(r: Region): Int = when (r) {

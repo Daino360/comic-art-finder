@@ -68,6 +68,26 @@ class LinkOutTest {
         assertEquals(hakes.sectionUrl, hakes.urlFor("  "))
     }
 
+    @Test fun everySellerHasADescriptionAndAValidCountry() {
+        LinkOutSources.all.forEach {
+            assertTrue(it.about.length >= 40, "${it.id}: description too short")
+            val c = it.country
+            assertTrue(c == null || Regex("[A-Z]{2}").matches(c), "${it.id}: country must be an ISO code")
+        }
+    }
+
+    @Test fun riskyPlacesCarryAWarning() {
+        assertEquals(LinkOutWarning.FAKES_COMMON, LinkOutSources.all.first { it.id == "ebay-web" }.warning)
+        assertEquals(LinkOutWarning.PROVENANCE_RISK, LinkOutSources.all.first { it.id == "mandarake" }.warning)
+        assertEquals(LinkOutWarning.PRINTS_MIXED_IN, LinkOutSources.all.first { it.id == "catawiki" }.warning)
+    }
+
+    @Test fun excludedSourcesAreNotListed() {
+        // Tier C in SOURCES.md: never offered to the user.
+        val text = LinkOutSources.all.joinToString { it.sectionUrl + (it.searchUrl ?: "") }
+        listOf("auctions.yahoo.co.jp", "etsy.com", "todocoleccion").forEach { assertTrue(it !in text, it) }
+    }
+
     @Test fun catalogueIsWellFormed() {
         val all = LinkOutSources.all
         assertEquals(all.size, all.map { it.id }.toSet().size)
@@ -75,6 +95,5 @@ class LinkOutTest {
             assertTrue(it.sectionUrl.startsWith("http"), it.id)
             it.searchUrl?.let { u -> assertTrue(u.startsWith("https://") && "{q}" in u, it.id) }
         }
-        assertTrue(all.none { it.id == SearchEngine.EBAY_SOURCE_ID }, "link-out ids must not clash with integrated eBay")
     }
 }

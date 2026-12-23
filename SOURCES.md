@@ -1,6 +1,6 @@
 # SOURCES.md — how we may legally get each source's data
 
-Research date: **2026-12-23**. Status: **draft, awaiting owner approval.**
+Research date: **2026-12-23**. Status: **approved by the owner on 2026-12-23. Updated for version 1.1: the owner decided not to integrate eBay, so eBay is now link-out (tier B) and no source is integrated (tier A is empty).**
 
 Evidence labels: **[read]** = the page was fetched and read directly; **[search]** = taken from search-result summaries, not the page itself; **[unverified]** = could not be confirmed (often because the site blocks automated reading — please open it on your phone and check).
 
@@ -16,11 +16,11 @@ Why link-out is legal: the user's own browser opens a public page the user chose
 
 | Tier | Sources |
 |---|---|
-| **A** | eBay (Browse API — sandbox/mock until production keys are granted). Catawiki **only if** its Partner Network approves us and provides the product feed (pending). |
-| **B** | Heritage, ComicConnect, ComicLink, Hake's, ComicArtFans, 2DGalleries, Catawiki (until feed approved), Invaluable, LiveAuctioneers, Proxibid, Drouot, Artcurial, Millon (incl. Banque Dessinée), Christie's, Daniel Maghen (gallery + auctions), Huberty & Breyne, BD Enchères, Galerie Champaka, Galerie Glénat, Galerie du 9e Art, Tajan, Coutau-Bégarie, Little Nemo, Urania Casa d'Aste, Cambi, Albert Moy, Romitaman, Splash Page Comic Art, Felix Comic Art, Anthony's Comic Book Art, Coollines Artwork, Catskill Comics, El Arte del Cómic (if still open), Mandarake (with warning) |
+| **A** | None at present. (eBay was planned here; the owner decided on 2026-12-23 not to integrate it. Catawiki could become tier A only if its Partner Network approves us and provides a product feed.) |
+| **B** | eBay (link only), Heritage, ComicConnect, ComicLink, Hake's, ComicArtFans, 2DGalleries, Catawiki (until feed approved), Invaluable, LiveAuctioneers, Proxibid, Drouot, Artcurial, Millon (incl. Banque Dessinée), Christie's, Daniel Maghen (gallery + auctions), Huberty & Breyne, BD Enchères, Galerie Champaka, Galerie Glénat, Galerie du 9e Art, Tajan, Coutau-Bégarie, Little Nemo, Urania Casa d'Aste, Cambi, Albert Moy, Romitaman, Splash Page Comic Art, Felix Comic Art, Anthony's Comic Book Art, Coollines Artwork, Catskill Comics, El Arte del Cómic (if still open), Mandarake (with warning) |
 | **C** | Yahoo! Auctions Japan, general unvetted marketplaces (Etsy, todocoleccion, Facebook groups), Comic Art Collective (domain unreachable), Arludik (closed), Bertolami / Lo Scarabeo / Setdart / Norma (no original-comic-art sales found) |
 
-**Honest consequence:** at launch the only source with listings *inside* the app will be eBay. Everything else is a well-organised set of search buttons until permission is obtained. See `docs/permission-emails.md`.
+**Honest consequence:** no source supplies listings, so the real app has no listings of its own. What it offers instead is search buttons for every tier B site and a **Sellers list** (version 1.1) with what we found out about each seller. Real listings can only come from sources that give written permission or a feed. See `docs/permission-emails.md`.
 
 **Note — an existing competitor:** ComicArtTracker.com already aggregates about 400 sites (incl. eBay, Catawiki, ComicArtFans classifieds, Drouot) [read: comicarttracker.com/a-propos-de]. It shows such aggregation is commercially viable via partnerships and affiliate links; it is not a data source for us (no API, and we will not copy it).
 
@@ -28,7 +28,9 @@ Why link-out is legal: the user's own browser opens a public page the user chose
 
 ## Tier A
 
-### eBay — Browse API
+**Empty at present.** The eBay research below is kept in case the owner changes their mind; none of it is used by the app.
+
+### eBay — Browse API (research only; decided against on 2026-12-23)
 - **Access.** Many Buy APIs are "Limited Release", production use for eBay partners only, approved via the eBay Partner Network (EPN) [read: developer.ebay.com/api-docs/buy/static/buy-requirements.html]. On the Buy overview page, **Browse is not marked Limited Release** (Deal, Feed, Offer, Order are) [read: …/buy-overview.html]. Likely a standard production keyset can call Browse; **we will confirm in writing with eBay Developer Support** before relying on it.
 - **Rate limit.** 5,000 Browse calls/day by default; can be raised through eBay's "Application Growth Check" [read: developer.ebay.com/develop/api/buy/api_call_limits].
 - **Auth.** OAuth client-credentials token (valid 2 h), requested by the backend only. App ID / Cert ID stay in backend secrets, never in the APK.
@@ -138,7 +140,7 @@ Background: in Japan, manga pages normally belong to the artist (publishers only
 
 eBay is *not* excluded but carries real risk: collector forums document many fakes there (traced copies of ComicArtFans scans, fake "production art") [read: boards.cgccomics.com topics 339004, 468603]. Hence the strict safety filter below.
 
-## eBay safety filter (summary — full rules in ARCHITECTURE.md)
+## eBay safety filter (NOT implemented — only needed if eBay is ever integrated)
 
 An eBay listing is shown only if **all** pass:
 1. Category 3984 and item aspect Type ≠ Print.
@@ -152,4 +154,4 @@ A listing is **flagged** (shown with a warning, not hidden) if its price is belo
 1. Heritage website terms (ha.com → footer → Terms of Use) and whether the search link above works.
 2. Catawiki terms (catawiki.com → Terms) and catawiki.com/robots.txt.
 3. Whether El Arte del Cómic (Madrid) is still open.
-4. Each link-out button once the app is built (part of the manual checklist).
+4. Each link-out button, on the phone (part of the manual checklist). Automated checks of sites that block automated visitors (eBay, Heritage, ComicLink, Catawiki, Tajan) were deliberately not attempted, so their addresses are untested.

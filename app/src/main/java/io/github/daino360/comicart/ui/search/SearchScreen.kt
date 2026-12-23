@@ -55,7 +55,6 @@ import io.github.daino360.comicart.R
 import io.github.daino360.comicart.container
 import io.github.daino360.comicart.model.ExchangeRates
 import io.github.daino360.comicart.model.search.LinkOutSources
-import io.github.daino360.comicart.model.search.LinkOutWarning
 import io.github.daino360.comicart.model.search.SavedSearch
 import io.github.daino360.comicart.model.search.SortOrder
 import io.github.daino360.comicart.ui.common.ListingCard
@@ -63,7 +62,7 @@ import io.github.daino360.comicart.ui.format.Labels
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit, onSettings: () -> Unit) {
+fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit, onSettings: () -> Unit, onDirectory: (String) -> Unit) {
     val context = LocalContext.current
     val container = context.container
     val vm: SearchViewModel = viewModel(
@@ -138,7 +137,7 @@ fun SearchScreen(onOpen: (String) -> Unit, onFavourites: () -> Unit, onSettings:
             if (state.loading) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else {
-                Results(state, dataset.ratesNoteRes, dataset.rates, onOpen) { vm.setQuery(it) }
+                Results(state, dataset.ratesNoteRes, dataset.rates, onOpen, onDirectory) { vm.setQuery(it) }
             }
         }
     }
@@ -201,7 +200,14 @@ private fun Toolbar(
 }
 
 @Composable
-private fun Results(state: SearchUiState, ratesNoteRes: Int?, rates: ExchangeRates?, onOpen: (String) -> Unit, onQuery: (String) -> Unit) {
+private fun Results(
+    state: SearchUiState,
+    ratesNoteRes: Int?,
+    rates: ExchangeRates?,
+    onOpen: (String) -> Unit,
+    onDirectory: (String) -> Unit,
+    onQuery: (String) -> Unit,
+) {
     val result = state.result ?: return
     val hasRates = rates != null
     val displayCurrency = state.filter.currency
@@ -228,42 +234,32 @@ private fun Results(state: SearchUiState, ratesNoteRes: Int?, rates: ExchangeRat
         }
         if (result.total == 0) {
             item {
-                Text(
-                    stringResource(if (state.catalogueSize == 0) R.string.empty_live else R.string.no_results),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            }
-        }
-        if (result.ebay.isNotEmpty()) {
-            item {
                 Column {
-                    Text(stringResource(R.string.section_ebay), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.section_ebay_note), style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        stringResource(if (state.catalogueSize == 0) R.string.empty_live else R.string.no_results),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    TextButton(onClick = { onDirectory(state.query) }) { Text(stringResource(R.string.linkout_see_all)) }
                 }
             }
-            items(result.ebay, key = { "e-" + it.id }) { ListingCard(it, rates, displayCurrency, Modifier.clickable { onOpen(it.id) }) }
         }
-        if (result.others.isNotEmpty()) {
-            if (result.ebay.isNotEmpty()) {
-                item { Text(stringResource(R.string.section_others), style = MaterialTheme.typography.titleMedium) }
-            }
-            items(result.others, key = { "o-" + it.id }) {
-                ListingCard(it, rates, displayCurrency, Modifier.clickable { onOpen(it.id) })
-            }
+        items(result.listings, key = { it.id }) {
+            ListingCard(it, rates, displayCurrency, Modifier.clickable { onOpen(it.id) })
         }
-        item { LinkOutSection(state.query) }
+        item { LinkOutSection(state.query, onDirectory) }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LinkOutSection(query: String) {
+private fun LinkOutSection(query: String, onDirectory: (String) -> Unit) {
     val uri = LocalUriHandler.current
     Column {
         HorizontalDivider()
         Spacer(Modifier.height(12.dp))
         Text(stringResource(R.string.linkout_title), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.linkout_note), style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = { onDirectory(query) }) { Text(stringResource(R.string.linkout_see_all)) }
         LinkOutSources.all.groupBy { it.region }.forEach { (region, sources) ->
             Spacer(Modifier.height(12.dp))
             Text(stringResource(Labels.region(region)), style = MaterialTheme.typography.labelLarge)
@@ -273,9 +269,9 @@ private fun LinkOutSection(query: String) {
                     OutlinedButton(onClick = { runCatching { uri.openUri(s.urlFor(query)) } }) { Text(label) }
                 }
             }
-            sources.filter { it.warning == LinkOutWarning.PROVENANCE_RISK }.forEach {
+            sources.filter { it.warning != null }.forEach {
                 Text(
-                    "⚠ " + stringResource(R.string.linkout_warning_provenance, it.name),
+                    "⚠ " + stringResource(Labels.warning(it.warning!!), it.name),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )

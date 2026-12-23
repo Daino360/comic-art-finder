@@ -59,11 +59,11 @@ class ListingCheckJob : JobService() {
             )
             val done = mutableSetOf<String>()
 
-            fun post(id: Int, channel: String, titleRes: Int, type: String, items: List<Listing>) {
+            fun post(id: Int, channel: String, channelNameRes: Int, titleRes: Int, type: String, items: List<Listing>) {
                 if (items.isEmpty()) return
                 val title = context.getString(titleRes, items.size)
                 manager.createNotificationChannel(
-                    NotificationChannel(channel, channel, NotificationManager.IMPORTANCE_DEFAULT),
+                    NotificationChannel(channel, context.getString(channelNameRes), NotificationManager.IMPORTANCE_DEFAULT),
                 )
                 val open = PendingIntent.getActivity(
                     context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
@@ -83,8 +83,8 @@ class ListingCheckJob : JobService() {
                 done += items.map { "$type:${it.id}" }
             }
 
-            if (settings.notifyNewListings) post(1, "New listings", R.string.alert_new, "new", found.newListings)
-            if (settings.notifyAuctionEnding) post(2, "Auctions", R.string.alert_auction, "auction", found.endingSoon)
+            if (settings.notifyNewListings) post(1, "New listings", R.string.channel_new, R.string.alert_new, "new", found.newListings)
+            if (settings.notifyAuctionEnding) post(2, "Auctions", R.string.channel_auctions, R.string.alert_auction, "auction", found.endingSoon)
             prefs.edit().putStringSet("keys", notified + done).apply()
         }
     }

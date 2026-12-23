@@ -14,15 +14,25 @@ fun AppRoot() {
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var favourites by rememberSaveable { mutableStateOf(false) }
     var settings by rememberSaveable { mutableStateOf(false) }
+    var directory by rememberSaveable { mutableStateOf<String?>(null) }
     val id = openId
-    if (id == null && settings) {
+    val directoryQuery = directory
+    if (id == null && directoryQuery != null) {
+        BackHandler { directory = null }
+        DirectoryScreen(directoryQuery, onBack = { directory = null })
+    } else if (id == null && settings) {
         BackHandler { settings = false }
         SettingsScreen(onBack = { settings = false })
     } else if (id == null && favourites) {
         BackHandler { favourites = false }
         FavouritesScreen(onOpen = { openId = it }, onBack = { favourites = false })
     } else if (id == null) {
-        SearchScreen(onOpen = { openId = it }, onFavourites = { favourites = true }, onSettings = { settings = true })
+        SearchScreen(
+            onOpen = { openId = it },
+            onFavourites = { favourites = true },
+            onSettings = { settings = true },
+            onDirectory = { directory = it },
+        )
     } else {
         BackHandler { openId = null }
         DetailScreen(id, onOpen = { openId = it }, onBack = { openId = null })

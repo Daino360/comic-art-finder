@@ -68,7 +68,7 @@ Cordiali saluti,
 
 ---
 
-## 4. eBay Developer Support (open a ticket at developer.ebay.com → Support)
+## 4. eBay Developer Support — NOT NEEDED (eBay is not integrated; kept in case that changes) (open a ticket at developer.ebay.com → Support)
 
 **Subject:** Browse API production use for a free, link-out collector app — two questions
 
