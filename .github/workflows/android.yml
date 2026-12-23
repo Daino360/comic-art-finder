@@ -53,6 +53,9 @@ jobs:
             echo "VERSION_NAME=0.0.${GITHUB_RUN_NUMBER}-ci" >> "$GITHUB_ENV"
           fi
 
+      - name: Make gradlew executable
+              run: chmod +x gradlew
+        
       - name: Unit tests
         run: ./gradlew --no-daemon --stacktrace :core:model:test :app:testSampleDebugUnitTest :app:testLiveReleaseUnitTest
 
